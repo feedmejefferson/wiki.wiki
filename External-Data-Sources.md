@@ -25,6 +25,20 @@ This is a Danish consulting company that has apparently been compiling food taxo
 
 Basically it looks like they took LanguaL and converted it over to an OWL/RDF format. I haven't looked closely enough to see if they're using the older LanguaL taxonomies, or if they've included the FoodEx2 taxonomies as well. 
 
+## Recipes and Food Pairing projects
+
+### [Yummly](https://www.yummly.com/)
+
+They have an data service that's a bit pricey, but you can also find scraped datasets from people who probably subscribed to the academic version and then scraped as many recipes as they could using the account -- (for instance here)[http://isia.ict.ac.cn/dataset/home.html]
+
+### [Flavor Network](https://github.com/lingcheng99/Flavor-Network)
+
+This is an example of some of the chemical compound based flavor analysis that we could do for ranking food similarity based on the flavor space rather than just the tag or visual appearance space. When I tried to track down the source of the data by looking at the original study it led me to a few different sources -- FooDB listed above was one of them. 
+
+### [Recipe Analysis](https://github.com/conwayyao/Recipe-Analysis)
+
+Just another github project with some analysis of more yummly data.  
+
 ## More Generic Data sources
 
 These sources all have bigger scopes than just food, but food is a subset for each of them.
@@ -42,3 +56,17 @@ Wikipedia also offers full snapshot downloads for offline processing.
 ### [DBpedia](https://wiki.dbpedia.org/)
 
 This is mostly based on the wikipedia data set, however it's already been processed into a more structured format. The format is an "ontology" though, which is itself not entirely straight forward to using. 
+
+## Tooling and Data Formats
+
+It would be an interesting problem in and of itself just trying to unify some of these data sources. It might also be kind of a fruitless effort though, as it seems like some of these data sources were themselves attempts to unify or even just simplify other data sources. The formats used are all over the place:
+
+* csv
+* specific database exports (access, mysql, sqlite...)
+* xml
+* owl (xml), rdf (ttl)
+* mediawiki
+
+I personally think that a knowledge graph is the right way to go for dealing with the data. That's exactly what the [semantic web](https://en.wikipedia.org/wiki/Semantic_Web) style ontology formats offer (dbpedia and foodon for instance). However, I can relate to [one bloggers comment that RDF has the aesthetics of _steampunk_](https://cran.r-project.org/web/packages/rdflib/vignettes/rdf_intro.html). It's hard to say if [SPARQL](https://en.wikipedia.org/wiki/SPARQL) would suffice for our purposes, or if we'd need to use [Prolog](https://en.wikipedia.org/wiki/Prolog) for deriving various inferences. I recently came across [Grakn/Grakl](http://grakn.ai/) which could offer a lighter weighted more modern feeling tool set, but I'm also a bit weary that mass adoption of grakn could create yet another tower of babel in the world of ontologies given what seems to be a very haphazard approach to schema namespacing.
+
+
