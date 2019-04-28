@@ -39,6 +39,16 @@ This is an example of some of the chemical compound based flavor analysis that w
 
 Just another github project with some analysis of more yummly data.  
 
+## Food Image Datasets/Studies
+
+### [Food 101](http://www.vision.ee.ethz.ch/datasets_extra/food-101/)
+
+100k labeled food images -- 100 labels (apple pie, baby back ribs, baklava...) with 1000 images each.
+
+### [IM2Recipe / Recipe1M](http://im2recipe.csail.mit.edu/)
+
+This study actually covers a lot of what I had in mind. They've built a food embedding space by minimizing the loss from multiple input models. Using ingredients and recipes as a proxy for the way the food tastes (but also to the nutrients they contain), this essentially allows us to build a model that maps food images onto something that is hopefully representative of a taste space (but also the nutrient space). Such an embedding would provide the ideal space for building our crystal bowl decision tree.
+
 ## More Generic Data sources
 
 These sources all have bigger scopes than just food, but food is a subset for each of them.
